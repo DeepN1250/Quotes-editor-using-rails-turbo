@@ -1,0 +1,87 @@
+.devise-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  
+  .login-box {
+    background: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+
+    .login-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      color: #2f365f;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-fields {
+      margin-bottom: 1.5rem;
+
+      .form-group {
+        margin-bottom: 1rem; // 🔥 Adds space between email, password, and remember me
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border 0.3s ease;
+
+        &:focus {
+          border-color: #4f46e5;
+          outline: none;
+        }
+      }
+
+      .boolean {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+    }
+
+    .form-actions {
+      .btn-login {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #4f46e5;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background-color: #4338ca;
+        }
+      }
+    }
+
+    .login-links {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+
+      a {
+        color: #4f46e5;
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #4338ca;
+        }
+      }
+    }
+  }
+}

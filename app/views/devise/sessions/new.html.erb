@@ -1,0 +1,46 @@
+<div class="devise-container">
+  <div class="login-box">
+    <h2 class="login-title">Welcome to Quotes Page </h2>
+
+    <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="form-fields">
+        <div class="form-group">
+          <%= f.input :email,
+                      label: "Email",
+                      required: false,
+                      autofocus: true,
+                      input_html: {
+                        autocomplete: "email",
+                        class: "form-control",
+                        placeholder: "Enter your email"
+                      } %>
+        </div>
+
+        <div class="form-group">
+          <%= f.input :password,
+                      label: "Password",
+                      required: false,
+                      input_html: {
+                        autocomplete: "current-password",
+                        class: "form-control",
+                        placeholder: "Enter your password"
+                      } %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <div class="form-group">
+            <%= f.input :remember_me, as: :boolean, label: "Remember me" %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="form-actions">
+        <%= f.button :submit, "Log in", class: "btn-login" %>
+      </div>
+    <% end %>
+
+    <div class="login-links">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<header class="navbar">
+  <% if user_signed_in? %>
+    <div class="navbar__left">
+      <div class="navbar__brand">
+        <%= current_company.name %>
+      </div>
+    </div>
+
+    <div class="navbar__user">
+        <span >
+          👤 <%= current_user.name %>
+        </span>
+    </div>
+
+    <div class="navbar__right">
+        <%= button_to "Sign out",
+                      destroy_user_session_path,
+                      method: :delete,
+                      class: "btn-logout" %>
+    </div>
+  <% else %>
+    <div class="navbar__right">
+      <%= link_to "Sign in",
+                  new_user_session_path,
+                  class: "btn-signin" %>
+    </div>
+  <% end %>
+</header>

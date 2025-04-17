@@ -1,0 +1,36 @@
+<div class="devise-container">
+  <div class="login-box">
+    <h2 class="login-title">Forgot Your Password?</h2>
+
+    <%= simple_form_for(resource,
+                        as: resource_name,
+                        url: password_path(resource_name),
+                        html: { method: :post }) do |f| %>
+      <%= f.error_notification %>
+
+      <div class="form-fields">
+        <div class="form-group">
+          <%= f.input :email,
+                      label: "Email",
+                      required: true,
+                      autofocus: true,
+                      input_html: {
+                        autocomplete: "email",
+                        class: "form-control",
+                        placeholder: "Enter your email"
+                      } %>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <%= f.button :submit,
+                     "Send me reset password instructions",
+                     class: "btn-login" %>
+      </div>
+    <% end %>
+
+    <div class="login-links">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>
